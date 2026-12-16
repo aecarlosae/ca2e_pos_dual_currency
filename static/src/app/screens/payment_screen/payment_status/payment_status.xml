@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="ca2e_pos_dual_currency.PaymentScreenStatus" 
+       t-inherit="point_of_sale.PaymentScreenStatus" 
+       t-inherit-mode="extension">
+
+        <!-- Replace the PriceFormatter node with our dual-currency format -->
+        <xpath expr="//span[hasclass('amount')]/PriceFormatter" position="replace">
+            <PriceFormatter price="amountText" />
+            <span class="me-2">
+                (<t t-out="getSecondaryStatusAmount()" />)
+            </span>
+        </xpath>
+
+    </t>
+</templates>

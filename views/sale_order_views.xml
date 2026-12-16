@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit_currency" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.currency</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Place the currency field right after the pricelist field -->
+            <xpath expr="//field[@name='pricelist_id']" position="after">
+                <label for="currency_id"/>
+                <field name="currency_id" groups="base.group_multi_currency" options="{'no_create': True, 'no_open': True}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

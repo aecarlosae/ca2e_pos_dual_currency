@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="ca2e_pos_dual_currency.Navbar" t-inherit="point_of_sale.Navbar" t-inherit-mode="extension">
+        <xpath expr="//Input[contains(@tModel, 'searchProductWord')]" position="before">
+            <t t-if="dualCurrencyRateText">
+                <div class="d-flex align-items-center d-none d-md-block me-2 px-4 py-1 bg-view rounded border fw-bold text-nowrap">
+                    <i class="fa fa-money me-1 text-primary"/>
+                    <span>BCV Rate: </span>
+                    <strong class="px-1" t-esc="dualCurrencyRateText"/>
+                </div>
+            </t>
+        </xpath>
+    </t>
+</templates>

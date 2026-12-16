@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="ca2e_pos_dual_currency.CustomerDisplay" t-inherit="point_of_sale.CustomerDisplay" t-inherit-mode="extension">
+        <!-- TODO: create a configuration for this. See order_receipt.xml too -->
+        <!-- <xpath expr="//div[contains(@class, 'row') and ./div[contains(text(), 'Subtotal')]]/div[last()]" position="replace">
+            <div class="col text-end" t-out="formatDualCurrency(order.subtotal)"/>
+        </xpath>
+
+        <xpath expr="//div[contains(@class, 'row') and ./div[contains(text(), 'Taxes')]]/div[last()]" position="replace">
+            <div class="col text-end" t-out="formatDualCurrency(order.amountTaxes)"/>
+        </xpath>
+
+        <xpath expr="//div[hasclass('row') and hasclass('fs-2')]/div[last()]" position="replace">
+            <div class="col text-end" t-out="formatDualCurrency(order.amount)"/>
+        </xpath>
+
+        <xpath expr="//div[@t-esc='line.amount']" position="replace">
+            <div class="col text-end" t-out="formatDualCurrency(line.amount)"/>
+        </xpath>
+
+        <xpath expr="//div[@t-esc='order.change']" position="replace">
+            <div class="col text-end" t-out="formatDualCurrency(order.change)"/>
+        </xpath> -->
+
+        <xpath expr="//div[hasclass('o_customer_display_sidebar')]//div[contains(@class, 'position-absolute') and contains(@class, 'text-bg-dark')]" position="replace">
+            <div class="position-absolute bottom-0 mb-4 d-none d-lg-flex align-items-center ps-3 pe-3 py-1 rounded-3 small fw-bold text-white text-bg-dark">
+                <a href="https://www.sisgemi.com" class="text-white">sisgemi.com</a>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('o_customer_display_main')]//div[contains(@class, 'bottom-0') and contains(@class, 'mb-4')]" position="replace">
+            <div class="bottom-0 mb-4 d-flex align-items-center ps-3 pe-3 py-1 rounded-3 small fw-bold text-muted">
+                <a href="https://www.sisgemi.com" class="text-muted">sisgemi.com</a>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[@class='row' and @t-if='order.change']" position="after">
+            <div class="row">
+                <div class="col text-end">BCV Rate: </div>
+                <div class="col text-end" t-out="todayBCVRate"/>
+            </div>
+        </xpath>
+    </t>
+</templates>

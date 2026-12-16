@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+        <xpath expr="//div[contains(@class, 'product-price')]" position="replace">
+            <div
+                t-if="vals.price" 
+                class="product-price price d-flex flex-column align-items-end text-end lh-sm"
+                t-att-class="vals.isReceipt ? 'font-monospace' : 'fw-bolder'">
+
+                <span t-out="vals.price"/>
+
+                <t t-if="vals.secondaryCurrencyPrice and props.mode == 'display'">
+                    <div class="secondary-currency-price text-muted fw-normal mt-1" style="font-size: 0.78rem;">
+                        (<t t-out="vals.secondaryCurrencyPrice"/>)
+                    </div>
+                </t>
+            </div>
+        </xpath>
+
+        <xpath expr="//li[hasclass('orderline')]" position="attributes">
+            <attribute name="t-att-class">[lineContainerClasses, !vals.isReceipt ? 'border-bottom border-light' : ''].join(' ')</attribute>
+        </xpath>
+
+        <xpath expr="//div[hasclass('product-name')]" position="attributes">
+            <attribute name="class" add="align-items-start gap-2" separator=" "/>
+        </xpath>
+
+        <xpath expr="//span[hasclass('qty')]" position="replace">
+            <span class="qty d-inline-flex align-items-center justify-content-center fw-bolder flex-shrink-0"
+                  t-att-class="vals.isReceipt ? 'pe-2' : 'rounded-2 px-2 py-1 text-dark border'"
+                  t-att-style="vals.isReceipt ? '' : 'background-color: #f1f5f9; border-color: #e2e8f0 !important; font-size: 0.8rem; min-width: 2rem;'">
+                <t t-esc="vals.unitPart"/>
+                <small t-if="vals.decimalPart" t-out="vals.decimalPart" class="fw-normal" style="font-size: 85%;"/>
+                <span t-if="!vals.isReceipt" class="fw-normal ms-0">x</span>
+            </span>
+        </xpath>
+    </t>
+</templates>

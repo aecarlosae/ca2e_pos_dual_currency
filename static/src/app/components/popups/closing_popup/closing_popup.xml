@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="ca2e_pos_multicurrency.ClosePosPopup" t-inherit="point_of_sale.ClosePosPopup" t-inherit-mode="extension">
+
+        <!-- payment-methods-overview section -->
+        
+        <!-- 1. Main Amount -->
+        <xpath expr="//span[@t-esc='env.utils.formatCurrency(props.default_cash_details.amount)']" position="replace">
+            <span t-esc="formatMethodAmount(props.default_cash_details.amount, props.default_cash_details.currency_id)"/>
+        </xpath>
+
+        <!-- 2. Opening Amount -->
+        <xpath expr="//span[@t-esc='env.utils.formatCurrency(props.default_cash_details.opening)']" position="replace">
+            <span t-esc="formatMethodAmount(props.default_cash_details.opening, props.default_cash_details.currency_id)"/>
+        </xpath>
+
+        <!-- 3. Payments Amount -->
+        <xpath expr="//span[@t-esc='env.utils.formatCurrency(Math.abs(props.default_cash_details.payment_amount))']" position="replace">
+            <span class="align-top" t-esc="formatMethodAmount(Math.abs(props.default_cash_details.payment_amount), props.default_cash_details.currency_id)"/>
+        </xpath>
+
+        <!-- 4. Counted Amount -->
+        <xpath expr="//span[@t-esc='env.utils.formatCurrency(env.utils.parseValidFloat(counted))']" position="replace">
+            <span t-esc="formatMethodAmount(env.utils.parseValidFloat(counted), props.default_cash_details.currency_id)"/>
+        </xpath>
+
+        <!-- 5. Difference Amount -->
+        <xpath expr="//span[hasclass('cash-difference')]" position="replace">
+            <span class="cash-difference" t-esc="formatMethodAmount(diff, props.default_cash_details.currency_id)"/>
+        </xpath>
+        
+        <!-- 1. Payment Method Header Amount -->
+        <xpath expr="//div[@t-foreach='props.non_cash_payment_methods']/div[1]/span[2]" position="replace">
+            <span t-esc="formatMethodAmount(pm.amount, pm.currency_id)"/>
+        </xpath>
+
+        <!-- 2. Counted Amount -->
+        <xpath expr="//div[@t-foreach='props.non_cash_payment_methods']/div[2]/span[2]" position="replace">
+            <span t-esc="formatMethodAmount(counted, pm.currency_id)"/>
+        </xpath>
+
+        <!-- 3. Difference Amount -->
+        <xpath expr="//div[@t-foreach='props.non_cash_payment_methods']/div[3]/span[2]" position="replace">
+            <span t-esc="formatMethodAmount(diff, pm.currency_id)"/>
+        </xpath>
+
+    </t>
+</templates>

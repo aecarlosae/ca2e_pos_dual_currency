@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-inherit="point_of_sale.OrderDisplay" t-inherit-mode="extension">
+        
+        <!-- 1. Summary Container Card Styling (Background, Border, Rounded Corners & Spacing) -->
+        <xpath expr="//div[hasclass('order-summary')]" position="attributes">
+            <attribute name="class">order-summary d-flex flex-column gap-2 p-3 mx-2 my-2 rounded-3 border bg-light fw-bolder lh-sm</attribute>
+            <attribute name="style">background-color: #f8fafc !important; border-color: #e2e8f0 !important;</attribute>
+        </xpath>
+
+        <!-- Add subtle divider & spacing above the Total row -->
+        <xpath expr="//div[hasclass('order-summary')]/div[last()]" position="attributes">
+            <attribute name="class" add="pt-2 mt-1 border-top align-items-center" separator=" "/>
+        </xpath>
+
+        <!-- 2. Subtotal Dual Currency -->
+        <xpath expr="//span[@class='subtotal']" position="replace">
+            <span class="subtotal d-inline-flex align-items-baseline gap-1">
+                <span class="fw-medium text-dark" t-esc="order.currencyDisplayPriceExcl"/>
+                <t t-if="secondaryCurrencyPriceExcl">
+                    <span class="secondary-currency-price text-muted fw-normal" style="font-size: 0.82rem;">
+                        (<t t-esc="secondaryCurrencyPriceExcl"/>)
+                    </span>
+                </t>
+            </span>
+        </xpath>
+
+        <!-- 3. Taxes Dual Currency -->
+        <xpath expr="//span[@class='tax']" position="replace">
+            <span class="tax d-inline-flex align-items-baseline gap-1">
+                <span class="fw-medium text-dark" t-esc="order.currencyAmountTaxes"/>
+                <t t-if="secondaryCurrencyTaxes">
+                    <span class="secondary-currency-price text-muted fw-normal" style="font-size: 0.82rem;">
+                        (<t t-esc="secondaryCurrencyTaxes"/>)
+                    </span>
+                </t>
+            </span>
+        </xpath>
+
+        <!-- 4. Total Dual Currency with Green Pill Badge -->
+        <xpath expr="//span[@class='total']" position="replace">
+            <span class="total d-inline-flex align-items-center gap-2">
+                <span class="fw-bolder text-dark" t-esc="order.currencyDisplayPriceIncl"/>
+                <t t-if="secondaryCurrencyPriceIncl">
+                    <span class="secondary-currency-price badge rounded-pill fw-semibold px-2 py-1"
+                          style="background-color: #d1fae5; color: #065f46; font-size: 0.8rem;">
+                        <t t-esc="secondaryCurrencyPriceIncl"/>
+                    </span>
+                </t>
+            </span>
+        </xpath>
+
+    </t>
+</templates>

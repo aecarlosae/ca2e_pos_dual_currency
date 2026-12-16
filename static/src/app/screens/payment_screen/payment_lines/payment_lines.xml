@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="ca2e_pos_dual_currency.PaymentScreenPaymentLines" 
+       t-inherit="point_of_sale.PaymentScreenPaymentLines" 
+       t-inherit-mode="extension">
+        <!-- Selected line price -->
+        <xpath expr="(//div[hasclass('payment-amount')])[1]/PriceFormatter" position="after">
+            <t t-if="pos.config.pos_dual_currency_rate">
+                <span class="me-1">
+                     / <PriceFormatter price="getSecondaryAmount(line)" />
+                </span>
+            </t>
+        </xpath>
+
+        <!-- Unselected lines price -->
+        <xpath expr="(//div[hasclass('payment-amount')])[2]/PriceFormatter" position="after">
+            <t t-if="pos.config.pos_dual_currency_rate">
+                <span class="me-1">
+                     / <PriceFormatter price="getSecondaryAmount(line)" />
+                </span>
+            </t>
+        </xpath>
+    </t>
+</templates>
